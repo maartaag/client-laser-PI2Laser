@@ -2,34 +2,33 @@ import { Circle } from "@laser-dac/draw";
 
 export class User {
   id;
+  nombre;
   x;
   y;
-  forma;
   color;
+  radius;
 
   constructor(options) {
     this.id = options.id;
-    this.x = options.x ?? 0;
-    this.y = options.y ?? 0;
-    this.forma = "circle";
-    this.color = options.color ?? [0, 0, 1];
+    this.nombre = options.nombre ?? "user";
+    this.x = options.x ?? 0.5;
+    this.y = options.y ?? 0.5;
+    this.color = options.color ?? [1, 0, 0];
+    this.radius = options.radius ?? 0.08;
   }
 
-  update = ({ x, y }) => {
+  update = ({ x, y, color, radius }) => {
     if (typeof x === "number") this.x = x;
     if (typeof y === "number") this.y = y;
+    if (Array.isArray(color)) this.color = color;
+    if (typeof radius === "number") this.radius = radius;
   };
 
   draw = () =>
     new Circle({
       x: this.x,
       y: this.y,
-      radius: 0.03,
+      radius: this.radius,
       color: this.color,
     });
-
-  //   getColor = () => this.color;
-  //   getForma = () => this.forma;
-  //   getPosition = () => ({ x: this.x, y: this.y });
-  //   getId = () => this.id;
 }
